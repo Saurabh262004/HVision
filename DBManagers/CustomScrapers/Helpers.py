@@ -10,11 +10,11 @@ def getFandomPageHTML(fandomName: str, page: str) -> str:
 	))['parse']['text']['*']
 
 def parseImageURL(url: str) -> dict:
-    parts = urlsplit(url)
-    cb = parse_qs(parts.query).get('cb', [None])[0]
-    base = f'{parts.scheme}://{parts.netloc}{parts.path}'.split('/revision/')[0]
+	parts = urlsplit(url)
+	cb = parse_qs(parts.query).get('cb', [None])[0]
+	base = f'{parts.scheme}://{parts.netloc}{parts.path}'.split('/revision/')[0]
 
-    return {'url': base, 'cb': cb}
+	return {'url': base, 'cb': cb}
 
 def unknownImage() -> dict:
 	return {'url': 'Unknown', 'cb': None}
