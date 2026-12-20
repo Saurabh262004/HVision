@@ -10,6 +10,14 @@ def customLoopProcess():
 	if window.firstUpdate:
 		firstUpdateStatus = firstUpdate()
 
+		print(window.systems.keys())
+		print(window.activeSystems.keys())
+
+		for system_id, system in window.systems.items():
+			print(f'\n{system_id}: ')
+			for element_id in system.elements.keys():
+				print(f'-  {element_id}')
+
 		if not firstUpdateStatus:
 			Exception('You fucked up bad...')
 

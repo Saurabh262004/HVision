@@ -16,6 +16,18 @@ BTN_INFO = (
 		'textSize': 10,
 		'systems': ['Nav', 'GCDBList', 'GCDBFilters', 'GINav']
 	},
+	{
+		'title': 'ZZZ',
+		'bg': None,
+		'textSize': 10,
+		'systems': ['Nav', 'Home']
+	},
+	{
+		'title': 'HSR',
+		'bg': None,
+		'textSize': 10,
+		'systems': ['Nav', 'Home']
+	}
 )
 
 def getBTNY(container: pgx.Section, index: int) -> int | float:
@@ -68,7 +80,7 @@ def getBTNs(container: pgx.Section) -> dict[str, pgx.Button]:
 
 	return BTNCollection
 
-def addSystem():
+def getSystem() -> pgx.System:
 	window: pgx.Window = SharedAssets.app
 
 	system = pgx.System(preLoadState=True)
@@ -97,6 +109,4 @@ def addSystem():
 
 	system.addElements(elements)
 
-	window.addSystem(system, 'Nav')
-
-	window.setSystemZ('Nav', 1000)
+	return system

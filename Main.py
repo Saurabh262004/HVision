@@ -1,3 +1,4 @@
+import pygame as pg
 from CMD import getArgs
 import SharedAssets
 
@@ -7,7 +8,20 @@ def bootGUI():
 	import pg_extended as pgx
 	from RuntimeScripts import customLoopProcess, closingSeq
 
-	app = SharedAssets.app = pgx.Window('HVision', (1280, 720), customLoopProcess=customLoopProcess)
+	pg.display.init()
+
+	refreshRates = pg.display.get_desktop_refresh_rates()
+
+	fps = max(
+		30,
+		min(
+			refreshRates[0] if refreshRates else 0,
+			120
+		)
+	)
+
+	print(fps)
+	app = SharedAssets.app = pgx.Window('HVision', (1280, 720), customLoopProcess=customLoopProcess, fps=fps)
 
 	app.openWindow()
 
