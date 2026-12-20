@@ -2,7 +2,7 @@ import pygame as pg
 import pg_extended as pgx
 import SharedAssets
 
-def addIndicator():
+def getIndicator() -> pgx.System:
 	system = pgx.System(preLoadState=True)
 
 	tetWidth = pgx.DynamicValue(SharedAssets.app, 'screenWidth', percent=2)
@@ -24,6 +24,4 @@ def addIndicator():
 
 	system.addElement(tet, 'tet0')
 
-	SharedAssets.app.addSystem(system, 'dbIndicator')
-
-	SharedAssets.app.setSystemZ('dbIndicator', 10)
+	return system

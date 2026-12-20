@@ -2,7 +2,7 @@ import pygame as pg
 import pg_extended as pgx
 import SharedAssets
 
-def addSystem() -> bool:
+def getSystem() -> pgx.System:
 	window: pgx.Window = SharedAssets.app
 
 	if 'GCDBFilters' in window.systems:
@@ -59,8 +59,4 @@ def addSystem() -> bool:
 		'regionSection': filterList.elements[3],
 	})
 
-	window.addSystem(system, 'GCDBFilters')
-
-	window.setSystemZ('GCDBFilters', 2)
-
-	return True
+	return system

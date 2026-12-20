@@ -3,7 +3,7 @@ import pg_extended as pgx
 from UI.Cards.Genshin.CharacterList import CharacterList
 import SharedAssets
 
-def addSystem() -> bool:
+def getSystem() -> pgx.System:
 	window: pgx.Window = SharedAssets.app
 
 	if 'GCDBList' in window.systems:
@@ -79,7 +79,7 @@ def addSystem() -> bool:
 				'width': pgx.DynamicValue(window, 'screenWidth', percent=1),
 				'height': pgx.DynamicValue(window, 'screenHeight', percent=4)
 			}, pg.Color(255, 255, 255, 128)
-		), (0, len(cList.characters) - 1), -2, pg.Color(255, 255, 255, 0),
+		), (0, len(cList.getData()) - 1), -2, pg.Color(255, 255, 255, 0),
 		pgx.CallbackSet((
 			pgx.Callback(
 				('scroll', 'mouseDrag', 'mouseDown', 'mouseUp'),
@@ -102,10 +102,5 @@ def addSystem() -> bool:
 
 	window.customData['GCList'] = cList
 
-	window.addSystem(system, 'GCDBList')
-
-	window.setSystemZ('GCDBList', 1)
-
 	cList.displaySearchAll('')
-
-	return True
+	return system

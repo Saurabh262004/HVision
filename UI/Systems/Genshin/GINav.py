@@ -3,11 +3,11 @@ import pg_extended as pgx
 from UI import SystemSwitch
 import SharedAssets
 
-def addGINav(force: bool = False):
+def getGINav(force: bool = False) -> pgx.System:
 	window: pgx.Window = SharedAssets.app
 
 	if 'GINav' in window.systems and not force:
-		return
+		return False
 
 	system = pgx.System(preLoadState=True)
 
@@ -87,6 +87,4 @@ def addGINav(force: bool = False):
 		'wpnListSelector': wpnListSelector
 	})
 
-	window.addSystem(system, 'GINav')
-
-	window.setSystemZ('GINav', 999)
+	return system

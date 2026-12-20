@@ -1,9 +1,11 @@
 import pygame as pg
 import pg_extended as pgx
 
+type NumValue = pgx.DynamicValue | pgx.AnimatedValue | int | float
+
 class CharacterBase:
 	@staticmethod
-	def getCardBase(cardDim, prefix: str = '') -> dict[str, pgx.UIElement]:
+	def getCardBase(cardDim: dict[str, NumValue], prefix: str = '') -> dict[str, pgx.UIElement]:
 		cardBase = {}
 
 		cardButton = pgx.Button(

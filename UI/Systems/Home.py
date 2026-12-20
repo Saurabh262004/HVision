@@ -2,7 +2,7 @@ import pygame as pg
 import pg_extended as pgx
 import SharedAssets
 
-def addHome() -> bool:
+def getHome() -> pgx.System:
 	window = SharedAssets.app
 
 	if 'Home' in window.systems:
@@ -73,8 +73,4 @@ def addHome() -> bool:
 
 	home.addElement(HVisionText, 'HVisionText')
 
-	window.addSystem(home, 'Home')
-
-	window.setSystemZ('Home', 0)
-
-	return True
+	return home
