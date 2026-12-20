@@ -30,8 +30,46 @@ def getWeaponData(tr: BeautifulSoup) -> list[str, dict]:
 
 	data['Icon'] = getImage(rowData[0].find('img'))
 	data['Rarity'] = safeAttr(lambda: int(rowData[2].find('img').get('alt')[0]))
-	data['BaseATK'] = safeAttr(lambda: rowData[3].get_text())
-	data['2ndStat'] = safeAttr(lambda: rowData[4].get_text())
+
+	def parseBaseATK(value: str) -> tuple[int, int] | None:
+		if value == "None":
+			return None
+
+		max, min = value.strip(")").split("(")
+
+		return {
+			'min': int(min),
+			'max': int(max)
+		}
+
+	data['BaseATK'] = parseBaseATK(safeAttr(lambda: rowData[3].get_text().strip()))
+
+	def parse2ndStat(value: str) -> dict | None:
+		if value == "None":
+			return None
+
+		stat, values = value.rsplit(" ", 1)
+
+		max, min = values.rstrip(")").split("(")
+		isPercent = False
+
+		if min.endswith('%'):
+			isPercent = True
+			min = float(min[:-1])
+			max = float(max[:-1])
+		else:
+			min = int(min)
+			max = int(max)
+
+		return {
+			'stat': stat,
+			'min': min,
+			'max': max,
+			'isPercent': isPercent
+		}
+
+	data['2ndStat'] = parse2ndStat(safeAttr(lambda: rowData[4].get_text().strip()))
+
 	data['Passive'] = parsePassive(rowData[5])
 
 	return name, data
