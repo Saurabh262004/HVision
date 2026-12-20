@@ -18,7 +18,7 @@ def getSystem() -> bool:
 				'width': pgx.DynamicValue(SharedAssets.app, 'screenWidth', percent=29),
 				'height': pgx.DynamicValue(window, 'screenHeight', percent=4)
 			}, pg.Color(250, 250, 250, 64), 7
-		), 'Filters', 'Arial', pg.Color(200, 200, 200)
+		), 'Filters', SharedAssets.FONTS['ibmplexmono-regular'], pg.Color(200, 200, 200)
 	)
 
 	filtersHeader.drawSectionDefault = True

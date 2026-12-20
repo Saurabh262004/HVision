@@ -50,7 +50,7 @@ def getSystem() -> pgx.System:
 				'width': pgx.DynamicValue(window, 'screenWidth', percent=55),
 				'height': pgx.DynamicValue(window, 'screenHeight', percent=4)
 			}, pg.Color(250, 250, 250, 64), 7
-		), 'Arial', pg.Color(250, 250, 250),
+		), SharedAssets.FONTS['ibmplexmono-regular'], pg.Color(250, 250, 250),
 		pgx.Callback(
 			('None',),
 			updateCListAfterSearch,

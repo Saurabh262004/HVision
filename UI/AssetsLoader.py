@@ -44,31 +44,19 @@ def getCustomAssets() -> dict[str, pg.Surface]:
 		)
 	)
 
-	rarityStarWidth, rarityStarHeight = customAssets['Genshin_RarityStar_1'].get_size()
+	star = customAssets['Genshin_RarityStar_1']
+	starWidth, starHeight = star.get_size()
 
-	for i in range(2, 6):
-		customAssets[f'Genshin_RarityStar_{i}'] = pg.Surface(
-			(i * rarityStarWidth, rarityStarHeight),
+	for rarity in range(2, 6):
+		surface = pg.Surface(
+			(rarity * starWidth, starHeight),
 			pg.SRCALPHA
 		)
 
-	for i in range(5):
-		if i < 4:
-			customAssets['Genshin_RarityStar_4'].blit(customAssets['Genshin_RarityStar_1'], (i * rarityStarWidth, 0))
+		for i in range(rarity):
+			surface.blit(star, (i * starWidth, 0))
 
-		if i < 3:
-			customAssets['Genshin_RarityStar_3'].blit(customAssets['Genshin_RarityStar_1'], (i * rarityStarWidth, 0))
-
-		if i < 2:
-			customAssets['Genshin_RarityStar_2'].blit(customAssets['Genshin_RarityStar_1'], (i * rarityStarWidth, 0))
-
-		customAssets['Genshin_RarityStar_5'].blit(customAssets['Genshin_RarityStar_1'], (i * rarityStarWidth, 0))
-
-	for i in range(1, 6):
-		print(
-			i,
-			customAssets[f'Genshin_RarityStar_{i}'].get_size()
-		)
+		customAssets[f'Genshin_RarityStar_{rarity}'] = surface
 
 	for i in range(len(RARITY_COLORS)):
 		customAssets[f'Genshin_RarityBack_{i+1}'] = pgx.ImgManipulation.getGradient(

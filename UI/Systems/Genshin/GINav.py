@@ -39,7 +39,7 @@ def getGINav(force: bool = False) -> pgx.System:
 					'height': pgx.DynamicValue(container, 'height')
 				}, pg.Color(255, 255, 255, 64)
 			),
-			'Characters', 'Arial',
+			'Characters', SharedAssets.FONTS['ibmplexmono-regular'],
 			pg.Color(200, 200, 200),
 			pgx.DynamicValue(container, 'height', percent=50)
 		),
@@ -65,7 +65,7 @@ def getGINav(force: bool = False) -> pgx.System:
 					'height': pgx.DynamicValue(container, 'height')
 				}, pg.Color(255, 255, 255, 64)
 			),
-			'Weapons', 'Arial',
+			'Weapons', SharedAssets.FONTS['ibmplexmono-regular'],
 			pg.Color(200, 200, 200),
 			pgx.DynamicValue(container, 'height', percent=50)
 		),

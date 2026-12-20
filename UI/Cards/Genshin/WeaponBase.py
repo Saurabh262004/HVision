@@ -1,5 +1,6 @@
 import pygame as pg
 import pg_extended as pgx
+from SharedAssets import FONTS
 
 type NumValue = pgx.DynamicValue | pgx.AnimatedValue | int | float
 
@@ -16,7 +17,7 @@ class WeaponBase:
 					7,
 					'squish',
 					'center_right'
-				), '', 'arial', pg.Color(0, 0, 0)
+				), '', 'Arial', pg.Color(236, 228, 217)
 			)
 		)
 
@@ -31,7 +32,7 @@ class WeaponBase:
 
 		nameSection = pgx.Section(
 			{
-				'x': pgx.DynamicValue(lambda: iconSection.x + iconSection.width),
+				'x': pgx.DynamicValue(lambda: iconSection.x + (iconSection.width * 1.1)),
 				'y': cardDim['y'],
 				'width': pgx.DynamicValue(lambda: cardButton.section.width - iconSection.width),
 				'height': cardDim['height']
@@ -41,9 +42,9 @@ class WeaponBase:
 		nameTextBox = pgx.TextBox(
 			nameSection,
 			'characterName',
-			'Arial',
-			pg.Color(250, 255, 255),
-			pgx.DynamicValue(lambda: nameSection.height * .4)
+			FONTS['ibmplexmono-regular'],
+			pg.Color(236, 228, 217),
+			pgx.DynamicValue(lambda: nameSection.height * .34)
 		)
 
 		nameTextBox.alignTextHorizontal = 'left'
@@ -53,7 +54,7 @@ class WeaponBase:
 
 		raritySection = pgx.Section(
 			{
-				'x': pgx.DynamicValue(lambda: cardButton.section.x + (cardButton.section.width - (cardButton.section.height * 5))),
+				'x': pgx.DynamicValue(lambda: cardButton.section.x + (cardButton.section.width - (cardButton.section.height * 3))),
 				'y': cardDim['y'],
 				'width': pgx.DynamicValue(lambda: cardButton.section.height * 2),
 				'height': cardDim['height']
@@ -62,7 +63,7 @@ class WeaponBase:
 
 		weaponTypeSection = pgx.Section(
 			{
-				'x': pgx.DynamicValue(lambda: cardButton.section.x + (cardButton.section.width - (cardButton.section.height * 3))),
+				'x': pgx.DynamicValue(lambda: cardButton.section.x + (cardButton.section.width - (cardButton.section.height))),
 				'y': cardDim['y'],
 				'width': cardDim['height'],
 				'height': cardDim['height']

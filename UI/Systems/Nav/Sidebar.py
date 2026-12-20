@@ -53,7 +53,7 @@ def getBTN(container: pgx.Section, index: int) -> pgx.Button:
 					'width': btnS,
 					'height': btnS
 				}, pg.Color(0, 0, 0)
-			), BTN_INFO[index]['title'], 'Arial', pg.Color(250, 250, 250), pgx.DynamicValue(btnS, percent=20)
+			), BTN_INFO[index]['title'], SharedAssets.FONTS['ibmplexmono-regular'], pg.Color(236, 228, 217), pgx.DynamicValue(btnS, percent=20)
 		),
 		pgx.CallbackSet(
 			(

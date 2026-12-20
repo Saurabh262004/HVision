@@ -10,8 +10,8 @@ def customLoopProcess():
 	if window.firstUpdate:
 		firstUpdateStatus = firstUpdate()
 
-		print(window.systems.keys())
-		print(window.activeSystems.keys())
+		print(f'Available systems: {list(window.systems.keys())}')
+		print(f'Active systems: {list(window.activeSystems.keys())}')
 
 		for system_id, system in window.systems.items():
 			print(f'\n{system_id}: ')

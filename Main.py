@@ -20,8 +20,8 @@ def bootGUI():
 		)
 	)
 
-	print(fps)
-	app = SharedAssets.app = pgx.Window('HVision', (1280, 720), customLoopProcess=customLoopProcess, fps=fps)
+	print(f'FPS: {fps}')
+	app = SharedAssets.app = pgx.Window('HVision', (1600, 900), customLoopProcess=customLoopProcess, fps=fps)
 
 	app.openWindow()
 
