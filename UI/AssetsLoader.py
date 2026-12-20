@@ -7,6 +7,14 @@ import pg_extended as pgx
 from typing import Iterable
 from Utility import Sanitizer
 
+RARITY_COLORS = (
+	(121, 124, 128),
+	( 87, 142, 118),
+	( 85, 127, 163),
+	(135, 103, 172),
+	(180, 114,  41)
+)
+
 def getIcon(path: str) -> pg.Surface | pg.Color:
 	try:
 		icon = pg.image.load(path).convert_alpha()
@@ -22,7 +30,7 @@ def getCustomAssets() -> dict[str, pg.Surface]:
 
 	customAssets = {}
 
-	customAssets['Genshin_RarityStar'] = getIcon(
+	customAssets['Genshin_RarityStar_1'] = getIcon(
 		os.path.join(
 			imageDBLocation,
 			'Genshin_RarityStar'
@@ -36,35 +44,38 @@ def getCustomAssets() -> dict[str, pg.Surface]:
 		)
 	)
 
-	rarityStarWidth, rarityStarHeight = customAssets['Genshin_RarityStar'].get_size()
+	rarityStarWidth, rarityStarHeight = customAssets['Genshin_RarityStar_1'].get_size()
 
-	customAssets['Genshin_RarityStar_4'] = pg.Surface(
-		(4 * rarityStarWidth, rarityStarHeight),
-		pg.SRCALPHA
-	)
-
-	customAssets['Genshin_RarityStar_5'] = pg.Surface(
-		(5 * rarityStarWidth, rarityStarHeight),
-		pg.SRCALPHA
-	)
+	for i in range(2, 6):
+		customAssets[f'Genshin_RarityStar_{i}'] = pg.Surface(
+			(i * rarityStarWidth, rarityStarHeight),
+			pg.SRCALPHA
+		)
 
 	for i in range(5):
 		if i < 4:
-			customAssets['Genshin_RarityStar_4'].blit(customAssets['Genshin_RarityStar'], (i * rarityStarWidth, 0))
+			customAssets['Genshin_RarityStar_4'].blit(customAssets['Genshin_RarityStar_1'], (i * rarityStarWidth, 0))
 
-		customAssets['Genshin_RarityStar_5'].blit(customAssets['Genshin_RarityStar'], (i * rarityStarWidth, 0))
+		if i < 3:
+			customAssets['Genshin_RarityStar_3'].blit(customAssets['Genshin_RarityStar_1'], (i * rarityStarWidth, 0))
 
-	customAssets['Genshin_RarityBack_4'] = pgx.ImgManipulation.getGradient(
-		[(141, 22, 245), (50, 50, 50)],
-		[1, 5],
-		'right'
-	)
+		if i < 2:
+			customAssets['Genshin_RarityStar_2'].blit(customAssets['Genshin_RarityStar_1'], (i * rarityStarWidth, 0))
 
-	customAssets['Genshin_RarityBack_5'] = pgx.ImgManipulation.getGradient(
-		[(245, 200, 39), (50, 50, 50)],
-		[1, 5],
-		'right'
-	)
+		customAssets['Genshin_RarityStar_5'].blit(customAssets['Genshin_RarityStar_1'], (i * rarityStarWidth, 0))
+
+	for i in range(1, 6):
+		print(
+			i,
+			customAssets[f'Genshin_RarityStar_{i}'].get_size()
+		)
+
+	for i in range(len(RARITY_COLORS)):
+		customAssets[f'Genshin_RarityBack_{i+1}'] = pgx.ImgManipulation.getGradient(
+			[RARITY_COLORS[i], (50, 50, 50)],
+			[1, 5],
+			'right'
+		)
 
 	return customAssets
 

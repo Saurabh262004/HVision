@@ -18,7 +18,7 @@ class WeaponList(ItemList):
 		rarity = data['Rarity']
 		weaponClass = data['WeaponClass']
 
-		if rarity < 4 or rarity > 5:
+		if rarity > 5:
 			return False
 
 		assets = SharedAssets.dbAssets
@@ -33,7 +33,12 @@ class WeaponList(ItemList):
 		card[f'{prefix}nameTextBox'].text = name
 		card[f'{prefix}weaponTypeSection'].background = assets.get(f'Genshin_Weapon_Class_{weaponClass}')
 		card[f'{prefix}raritySection'].background = assets.get(f'Genshin_RarityStar_{rarity}')
-		card[f'{prefix}raritySection'].backgroundSizePercent = (100 / 6) * rarity
+
+		if rarity > 1:
+			card[f'{prefix}raritySection'].backgroundSizePercent = (100 / 6) * rarity
+
+		else:
+			card[f'{prefix}raritySection'].backgroundSizePercent = (100 / 3)
 
 		return True
 
