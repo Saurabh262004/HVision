@@ -49,22 +49,22 @@ class ItemList(ABC):
 
 	@abstractmethod
 	def getData(self) -> dict[str, dict]:
-		"""Return {itemName: itemData}. Called often, so return a reference, not a copy."""
+		'''Return {itemName: itemData}. Called often, so return a reference, not a copy.'''
 
 	@abstractmethod
 	def buildCard(self, dim: dict[str, pgx.DynamicValue], prefix: str) -> dict[str, pgx.UIElement]:
-		"""Create the UI elements for one card. Element keys should start with `prefix`."""
+		'''Create the UI elements for one card. Element keys should start with `prefix`.'''
 
 	@abstractmethod
 	def applyToCard(self, name: str, data: dict, card: dict[str, pgx.UIElement], prefix: str) -> bool:
-		"""
+		'''
 		Write one item's data into a card. Return False to skip the item
 		(invalid / incomplete data) - the card is then reused for the next item.
 		Don't call update() on every element here, the base class does that.
-		"""
+		'''
 
 	def getAssetKeys(self, name: str) -> list[str]:
-		"""Asset keys that must be loaded for this item (used by updateItemsData)."""
+		'''Asset keys that must be loaded for this item (used by updateItemsData).'''
 		return []
 
 	# data
@@ -156,11 +156,11 @@ class ItemList(ABC):
 
 	# filters
 
-	def activateFilters(self, filterType: str, filterData: str | list[str] | tuple[str]) -> bool:
+	def activateFilters(self, filterType: str, filterData: str| int | list[str | int] | tuple[str | int]) -> bool:
 		if filterType not in self.activeFilters:
 			return False
 
-		if isinstance(filterData, str):
+		if isinstance(filterData, (str, int)):
 			filterData = (filterData,)
 
 		for data in filterData:
@@ -169,11 +169,11 @@ class ItemList(ABC):
 
 		return True
 
-	def deactivateFilters(self, filterType: str, filterData: str | list[str] | tuple[str]) -> bool:
+	def deactivateFilters(self, filterType: str, filterData: str| int | list[str | int] | tuple[str | int]) -> bool:
 		if filterType not in self.activeFilters:
 			return False
 
-		if isinstance(filterData, str):
+		if isinstance(filterData, (str, int)):
 			filterData = (filterData,)
 
 		for data in filterData:
@@ -186,8 +186,23 @@ class ItemList(ABC):
 		for filterType in self.activeFilters:
 			self.activeFilters[filterType] = []
 
+	def toggleFilter(self, filterType: str, filterData: str| int | list[str | int] | tuple[str | int]) -> bool:
+		if filterType not in self.activeFilters:
+			self.activateFilters(filterType, filterData)
+
+		if isinstance(filterData, (str, int)):
+			filterData = (filterData,)
+
+		for data in filterData:
+			if data in self.activeFilters[filterType]:
+				self.activeFilters[filterType].remove(data)
+			else:
+				self.activeFilters[filterType].append(data)
+
+		return True
+
 	def getFilteredData(self) -> dict[str, dict]:
-		"""OR within one filter type, AND across filter types."""
+		'''OR within one filter type, AND across filter types.'''
 		data = self.getData()
 
 		active = {field: wanted for field, wanted in self.activeFilters.items() if wanted}
@@ -248,33 +263,5 @@ class ItemList(ABC):
 		self.displayItems(found)
 
 	def refreshSearch(self):
-		"""Re-run the last search (e.g. after a filter changed)."""
+		'''Re-run the last search (e.g. after a filter changed).'''
 		self.prevSearchMethod(self.prevSearch)
-
-# ======================================================================
-# Example: weapons. Everything below is a sketch - the db path, field names,
-# asset keys and WeaponBase are placeholders for whatever you actually have.
-# ======================================================================
-
-# class WeaponList(ItemList):
-# 	filterFields = ('Rarity', 'WeaponClass')
-#
-# 	def getData(self):
-# 		return SharedAssets.db['GenshinImpact']['Items']['Weapons']
-#
-# 	def buildCard(self, dim, prefix):
-# 		return WeaponBase.getCardBase(dim, prefix)
-#
-# 	def getAssetKeys(self, name):
-# 		return [f'Genshin_Weapon_{name}']
-#
-# 	def applyToCard(self, name, data, card, prefix):
-# 		rarity = data['Rarity']
-#
-# 		if rarity < 3 or rarity > 5:
-# 			return False
-#
-# 		card[f'{prefix}iconSection'].background = SharedAssets.dbAssets.get(f'Genshin_Weapon_{name}')
-# 		card[f'{prefix}nameTextBox'].text = name
-# 		card[f'{prefix}raritySection'].background = SharedAssets.dbAssets.get(f'Genshin_RarityStar_{rarity}')
-# 		return True
